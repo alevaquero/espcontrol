@@ -64,6 +64,9 @@ esp32:
       CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP: "y"
       CONFIG_FREERTOS_THREAD_LOCAL_STORAGE_POINTERS: "1"
       CONFIG_LOG_DEFAULT_LEVEL: "2"
+      # When PSRAM is busy the RGB panel can miss pixel data and draw the rest
+      # of the frame shifted; restart its DMA at each vsync so it recovers.
+      CONFIG_LCD_RGB_RESTART_IN_VSYNC: "y"
 
 # ---------------------------------------------------------------------------
 # External components
@@ -296,14 +299,15 @@ touchscreen:
 # Display (5" 800x480 parallel RGB panel)
 # ---------------------------------------------------------------------------
 # Pins, porches and clock edge follow Elecrow's factory firmware. The panel
-# needs no init commands. The pixel clock sits below the factory 25MHz to
-# leave PSRAM bandwidth for WiFi and artwork decoding.
+# needs no init commands. The pixel clock matches Elecrow's ESPHome example
+# rather than the factory 25MHz: faster clocks shifted lines while WiFi and
+# artwork decoding competed for PSRAM.
 display:
   - platform: mipi_rgb
     id: my_display
     model: RPI
     color_order: RGB
-    pclk_frequency: 20MHz
+    pclk_frequency: 16MHz
     pclk_inverted: true
     update_interval: never
     auto_clear_enabled: false
