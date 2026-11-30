@@ -30,7 +30,10 @@ esp32:
     #platform_version: 55.03.37
     advanced:
       enable_idf_experimental_features: true
-      execute_from_psram: true
+      # Run code from flash, as Elecrow's firmware does. The RGB screen reads
+      # every frame from PSRAM, and code fetched from PSRAM during busy redraws
+      # starves it, so screen lines shift sideways.
+      execute_from_psram: false
       disable_vfs_support_termios: false
       disable_vfs_support_select: false
       disable_vfs_support_dir: false
