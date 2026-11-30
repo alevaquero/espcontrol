@@ -609,7 +609,7 @@ inline void image_card_hide(ImageCardCtx *ctx) {
   if (ctx->widget) lv_obj_add_flag(ctx->widget, LV_OBJ_FLAG_HIDDEN);
 }
 
-inline void image_card_apply_media_overlay_tint(ImageCardCtx *ctx);
+inline bool image_card_apply_media_overlay_tint(ImageCardCtx *ctx);
 
 inline bool image_card_media_artwork_visible(const ImageCardCtx *ctx) {
   return ctx && ctx->widget && !lv_obj_has_flag(ctx->widget, LV_OBJ_FLAG_HIDDEN);
@@ -626,8 +626,9 @@ inline void image_card_sync_media_artwork_visibility(ImageCardCtx *ctx) {
     image_card_set_widget_source(ctx->widget, ctx->image);
     lv_obj_clear_flag(ctx->widget, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_background(ctx->widget);
-    if (ctx->media_overlay) {
-      image_card_apply_media_overlay_tint(ctx);
+    if (ctx->media_overlay && image_card_apply_media_overlay_tint(ctx)) {
+      lv_obj_add_flag(ctx->media_overlay, LV_OBJ_FLAG_HIDDEN);
+    } else if (ctx->media_overlay) {
       lv_obj_clear_flag(ctx->media_overlay, LV_OBJ_FLAG_HIDDEN);
       lv_obj_move_foreground(ctx->media_overlay);
     }
@@ -817,8 +818,35 @@ inline bool image_card_memory_available(ImageCardCtx *ctx, const char *stage,
   return true;
 }
 
-inline void image_card_apply_media_overlay_tint(ImageCardCtx *ctx) {
-  if (!ctx || !ctx->media_overlay || !ctx->media_overlay_artwork_tint || !ctx->image) return;
+inline void image_card_pick_media_overlay_accent(ImageCardCtx *ctx);
+
+// Returns true when the overlay's tint is blended into the artwork itself, so
+// the translucent layer need not be drawn on every redraw of the card.
+inline bool image_card_apply_media_overlay_tint(ImageCardCtx *ctx) {
+  if (!ctx || !ctx->media_overlay || !ctx->image) return false;
+  // Tinted pixels would skew the accent; keep the one from the original artwork.
+  if (ctx->image->still_tinted()) return true;
+  if (ctx->media_overlay_artwork_tint) image_card_pick_media_overlay_accent(ctx);
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 4, 0)
+  const lv_color_t tint = lv_obj_get_style_bg_color(ctx->media_overlay, LV_PART_MAIN);
+  return ctx->image->tint_still(tint.red, tint.green, tint.blue,
+                                lv_obj_get_style_bg_opa(ctx->media_overlay, LV_PART_MAIN));
+#else
+  return false;
+#endif
+}
+
+// Artwork can be replaced without passing through the visibility sync; tint
+// any fresh pixels before they are drawn so the hidden overlay is not missed.
+inline void image_card_media_artwork_draw_begin(lv_event_t *event) {
+  auto *ctx = static_cast<ImageCardCtx *>(lv_event_get_user_data(event));
+  if (ctx && ctx->image && ctx->media_overlay &&
+      lv_obj_has_flag(ctx->media_overlay, LV_OBJ_FLAG_HIDDEN)) {
+    ctx->image->reapply_tint();
+  }
+}
+
+inline void image_card_pick_media_overlay_accent(ImageCardCtx *ctx) {
   const int width = ctx->image->get_width();
   const int height = ctx->image->get_height();
 #if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 4, 0)
@@ -3528,6 +3556,12 @@ inline bool image_card_bind_runtime(BtnSlot &s, const ParsedCfg &p,
   ctx->media_artwork_width_compensation_percent = 100;
   ctx->show_label = image_card_label_enabled(p);
   image_card_log_diagnostics(ctx, "bind-card");
+  if (ctx->image->still_tinted()) {
+    // Cover art tinted this cached picture; an image card needs it untouched.
+    ctx->image->release();
+    ctx->image_ready = false;
+    ctx->requested_once = false;
+  }
   int cached_target_width = ctx->image->get_fixed_width();
   int cached_target_height = ctx->image->get_fixed_height();
   const auto cached_resize_mode = ctx->image->get_resize_mode();

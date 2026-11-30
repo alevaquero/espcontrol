@@ -495,6 +495,7 @@ inline void setup_media_cover_art(BtnSlot &s, const ParsedCfg &p,
   art->media_artwork_refresh_forced = false;
   art->media_overlay = overlay;
   art->media_overlay_artwork_tint = show_track_details;
+  if (overlay) lv_obj_add_event_cb(img, image_card_media_artwork_draw_begin, LV_EVENT_DRAW_MAIN_BEGIN, art);
   art->media_artwork_applied = [media_ctx]() {
     media_cover_art_apply_theme(media_ctx, current_theme());
     media_cover_art_refresh_geometry(media_ctx);
