@@ -1,5 +1,6 @@
 #include "artwork_image.h"
 #include "image_pipeline_policy.h"
+#include "rgb565_tint.h"
 
 #include <algorithm>
 #include <atomic>
@@ -1934,6 +1935,36 @@ void ArtworkImage::invalidate_lvgl_cache_() {
   lv_img_cache_invalidate_src(&this->dsc_);
 #endif
 #endif
+}
+
+bool ArtworkImage::tint_still(uint8_t red, uint8_t green, uint8_t blue, uint8_t opa) {
+#ifdef USE_ARTWORK_IMAGE_GIF_SUPPORT
+  // Playback copies fresh frames over the still, which would lose the tint.
+  if (this->animation_) return false;
+#endif
+  if (this->still_tinted()) return true;
+  if (!this->has_image() || this->buffer_ != this->data_start_ || this->get_bpp() != 16) return false;
+  rgb565_tint(this->buffer_, static_cast<size_t>(this->buffer_width_) * this->buffer_height_,
+              this->is_big_endian_, red, green, blue, opa);
+  this->tint_signature_ = rgb565_signature(this->buffer_, this->buffer_width_, this->buffer_height_);
+  this->tint_applied_ = true;
+  this->tint_rgb_[0] = red;
+  this->tint_rgb_[1] = green;
+  this->tint_rgb_[2] = blue;
+  this->tint_opa_ = opa;
+  this->invalidate_lvgl_cache_();
+  return true;
+}
+
+bool ArtworkImage::reapply_tint() {
+  return this->tint_applied_ &&
+         this->tint_still(this->tint_rgb_[0], this->tint_rgb_[1], this->tint_rgb_[2], this->tint_opa_);
+}
+
+bool ArtworkImage::still_tinted() const {
+  return this->tint_applied_ && this->has_image() && this->buffer_ == this->data_start_ &&
+         this->get_bpp() == 16 &&
+         rgb565_signature(this->buffer_, this->buffer_width_, this->buffer_height_) == this->tint_signature_;
 }
 
 bool ArtworkImage::promote_decode_buffer_() {

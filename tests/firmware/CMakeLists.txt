@@ -536,6 +536,12 @@ target_compile_options(rgb565_scaler_test PRIVATE -Wall -Wextra -Werror)
 target_include_directories(rgb565_scaler_test PRIVATE ../../components/artwork_image)
 add_test(NAME rgb565_scaler_test COMMAND rgb565_scaler_test)
 
+add_executable(rgb565_tint_test rgb565_tint_test.cpp)
+target_compile_features(rgb565_tint_test PRIVATE cxx_std_17)
+target_compile_options(rgb565_tint_test PRIVATE -Wall -Wextra -Werror)
+target_include_directories(rgb565_tint_test PRIVATE ../../components/artwork_image)
+add_test(NAME rgb565_tint_test COMMAND rgb565_tint_test)
+
 add_executable(scanline_resampler_test scanline_resampler_test.cpp)
 target_compile_features(scanline_resampler_test PRIVATE cxx_std_17)
 target_compile_options(scanline_resampler_test PRIVATE -Wall -Wextra -Werror)

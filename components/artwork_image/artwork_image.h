@@ -176,6 +176,15 @@ class ArtworkImage : public PollingComponent,
     return this->data_start_ != nullptr && this->buffer_width_ > 0 &&
            this->buffer_height_ > 0;
   }
+  /** Blend a colour into the displayed still image, so a card can drop a
+   * translucent layer it would otherwise blend on every redraw. Repeated calls
+   * leave already tinted pixels alone. Returns false for animated or
+   * non-RGB565 images, which must keep the separate layer. */
+  bool tint_still(uint8_t red, uint8_t green, uint8_t blue, uint8_t opa);
+  /** True while the displayed pixels are the ones tint_still() produced. */
+  bool still_tinted() const;
+  /** Tint freshly replaced pixels with the colour tint_still() last used. */
+  bool reapply_tint();
   bool request_is_active() const {
     return ImageService::instance().is_active(this);
   }
@@ -296,6 +305,10 @@ class ArtworkImage : public PollingComponent,
 
   uint8_t *buffer_;
   uint8_t *decode_buffer_{nullptr};
+  uint32_t tint_signature_{0};
+  bool tint_applied_{false};
+  uint8_t tint_rgb_[3]{0, 0, 0};
+  uint8_t tint_opa_{0};
   DownloadBuffer download_buffer_;
   /**
    * This is the *initial* size of the download buffer, not the current size.
