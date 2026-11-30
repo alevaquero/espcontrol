@@ -1,6 +1,6 @@
-# Waveshare ESP32-P4-WIFI6-Touch-LCD-5 (5")
+# Elecrow CrowPanel Advanced 5" ESP32-P4
 
-5-inch 720x1280 touchscreen board, shown as a 1280x720 landscape panel, that runs EspControl firmware for Home Assistant. A fixed 5x3 grid of 15 configurable buttons lets you control lights, switches, fans, and other smart home devices with a single tap. The display also shows a live clock, indoor/outdoor temperature, and includes a screensaver with adjustable brightness.
+5-inch 800x480 IPS touchscreen board that runs EspControl firmware for Home Assistant. A fixed 4x3 grid of 12 configurable buttons lets you control lights, switches, fans, and other smart home devices with a single tap. The display also shows a live clock, indoor/outdoor temperature, and includes a screensaver with adjustable brightness.
 
 After the initial install, everything is configured through the built-in web page, so no coding or file editing is required.
 
@@ -12,7 +12,7 @@ After the initial install, everything is configured through the built-in web pag
 
 ## Features
 
-- **15 buttons** (5x3 grid, or 3x5 when rotated to portrait) - control any Home Assistant device
+- **12 buttons** (4x3 grid, or 3x4 when rotated to portrait) - control any Home Assistant device
 - **Drag-and-drop ordering** - rearrange buttons from your browser
 - **Automatic icons** - or choose from hundreds of icons manually
 - **Custom labels** - name buttons however you like

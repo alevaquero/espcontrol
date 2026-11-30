@@ -65,6 +65,8 @@ export const redirects: Record<string, string> = {
   'generated/screens/p4-86-install': `${hostname}screens/p4-86#install`,
   'generated/screens/p4-touch-lcd-5-grid': `${hostname}screens/p4-touch-lcd-5#card-grid`,
   'generated/screens/p4-touch-lcd-5-install': `${hostname}screens/p4-touch-lcd-5#install`,
+  'generated/screens/crowpanel-p4-5-grid': `${hostname}screens/crowpanel-p4-5#card-grid`,
+  'generated/screens/crowpanel-p4-5-install': `${hostname}screens/crowpanel-p4-5#install`,
 }
 
 // Keep section bookmarks, including guides whose sections move to different pages.

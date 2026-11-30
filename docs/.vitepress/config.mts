@@ -164,6 +164,14 @@ const screenProducts: Record<string, Record<string, string>> = {
     resolution: '1280 x 720',
     processor: 'ESP32-P4',
   },
+  'screens/crowpanel-p4-5.md': {
+    name: 'Elecrow CrowPanel Advanced 5" ESP32-P4',
+    brand: 'Elecrow',
+    model: 'CrowPanel Advanced 5" ESP32-P4',
+    size: '5 inches',
+    resolution: '800 x 480',
+    processor: 'ESP32-P4',
+  },
   'screens/p4-86.md': {
     name: 'ESP32-P4 86',
     brand: 'Waveshare',
@@ -375,6 +383,7 @@ export default defineConfig({
             ],
           },
           { text: '5-inch Waveshare P4 Touch LCD 5', link: '/screens/p4-touch-lcd-5' },
+          { text: '5-inch Elecrow CrowPanel Advanced P4', link: '/screens/crowpanel-p4-5' },
           { text: '4-inch ESP32-P4 86', link: '/screens/p4-86' },
           { text: '4-inch 4848S040', link: '/screens/4848s040' },
           { text: 'Printable Stands', link: '/reference/3d-printable-stands' },
