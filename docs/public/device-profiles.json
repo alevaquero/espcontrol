@@ -218,6 +218,30 @@
       "subpages": true
     },
     {
+      "slug": "crowpanel-advanced-p4-5",
+      "installSlug": "crowpanel-advanced-p4-5",
+      "name": "Elecrow CrowPanel Advanced 5\" ESP32-P4",
+      "docsPath": "/screens/crowpanel-p4-5",
+      "screenSize": "5 inches",
+      "resolution": "800 x 480",
+      "orientation": "Landscape",
+      "slots": 12,
+      "imageSlots": 6,
+      "imageCardTypes": [
+        "image",
+        "media_cover_art"
+      ],
+      "grid": {
+        "rows": 3,
+        "cols": 4
+      },
+      "chipFamily": "ESP32-P4",
+      "relays": 0,
+      "rotation": true,
+      "ethernetManualInstall": false,
+      "subpages": true
+    },
+    {
       "slug": "guition-esp32-s3-4848s040",
       "installSlug": "guition-esp32-s3-4848s040",
       "name": "Guition 4848S040",
