@@ -228,6 +228,26 @@ const devices = [
     ]
   },
   {
+    slug: 'crowpanel-advanced-p4-5',
+    name: 'CrowPanel Advanced 5"',
+    size: '5 inch P4',
+    resolution: '800 x 480',
+    orientation: 'Landscape',
+    slots: 12,
+    cols: 4,
+    rows: 3,
+    aspect: '800 / 480',
+    shape: 'landscape',
+    versions: [
+      {
+        slug: 'crowpanel-advanced-p4-5',
+        number: 1,
+        label: 'V1 — Engineering silicon',
+        revision: 'ESP32-P4 v1.x silicon'
+      }
+    ]
+  },
+  {
     slug: 'guition-esp32-s3-4848s040',
     name: '4848S040',
     size: '4 inch S3',

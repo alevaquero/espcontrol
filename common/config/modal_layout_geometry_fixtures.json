@@ -132,6 +132,28 @@
         "tabs": {"size": 81, "selectedSize": 91, "gap": 20, "frameWidth": 517, "frameHeight": 113, "safeLeft": 109, "rowLeft": 376, "contentGap": 42, "iconZoom": 180},
         "content": {"top": 182, "bottom": 642, "width": 1216, "height": 460, "centerY": 78}
       }
+    },
+    {
+      "slug": "crowpanel-advanced-p4-5",
+      "profile": {
+        "family": "wide-landscape",
+        "density": "compact",
+        "memoryTier": "standard",
+        "baseTouchTarget": 46
+      },
+      "viewport": {"width": 800, "height": 480},
+      "panelInsets": {"left": 5, "top": 36, "right": 5, "bottom": 5},
+      "expected": {
+        "panel": {"x": 5, "y": 36, "width": 790, "height": 439},
+        "shortSide": 480,
+        "inset": 18,
+        "back": {"size": 46, "x": 18, "y": 18},
+        "buttonSize": 80,
+        "arc": {"size": 376, "stroke": 17, "centerX": 0},
+        "controlsCenterY": 152,
+        "tabs": {"size": 54, "selectedSize": 60, "gap": 13, "frameWidth": 342, "frameHeight": 74, "safeLeft": 73, "rowLeft": 224, "contentGap": 28, "iconZoom": 180},
+        "content": {"top": 120, "bottom": 421, "width": 754, "height": 301, "centerY": 51}
+      }
     }
   ]
 }
