@@ -1,0 +1,20 @@
+{
+  "name": "Espcontrol",
+  "version": "v1.9.3",
+  "home_assistant_domain": "esphome",
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        {
+          "path": "crowpanel-advanced-p4-5.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "path": "crowpanel-advanced-p4-5.ota.bin",
+        "md5": "82e82ccbe614277cf64f39939810c820"
+      }
+    }
+  ]
+}

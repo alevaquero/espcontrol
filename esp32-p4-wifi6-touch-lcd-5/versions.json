@@ -1,0 +1,13 @@
+{
+  "device": "esp32-p4-wifi6-touch-lcd-5",
+  "versions": [
+    {
+      "version": "v1.8.8",
+      "release_url": "",
+      "ota": {
+        "path": "esp32-p4-wifi6-touch-lcd-5.ota.bin",
+        "md5": "1a93b4921d2c7c2c6029b6bd3a3e85bd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "device": "crowpanel-advanced-p4-5",
+  "versions": [
+    {
+      "version": "v1.9.3",
+      "release_url": "",
+      "ota": {
+        "path": "crowpanel-advanced-p4-5.ota.bin",
+        "md5": "82e82ccbe614277cf64f39939810c820"
+      }
+    }
+  ]
+}
