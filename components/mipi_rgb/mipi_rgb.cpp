@@ -15,7 +15,14 @@ static const uint8_t DELAY_FLAG = 0xFF;
 
 // Maximum bytes to log for init commands (truncated if larger)
 static constexpr size_t MIPI_RGB_MAX_CMD_LOG_BYTES = 64;
+#ifdef USE_ESP32_VARIANT_ESP32P4
+// The P4's RGB DMA reads the PSRAM frame buffer directly. A bounce buffer
+// makes the CPU copy each line in an interrupt instead, and any delay there
+// shifts lines sideways while the screen is busy redrawing.
+static constexpr uint8_t RGB_BOUNCE_BUFFER_ROWS = 0;
+#else
 static constexpr uint8_t RGB_BOUNCE_BUFFER_ROWS = 20;
+#endif
 static constexpr uint8_t MADCTL_MY = 0x80;     // Bit 7 Bottom to top
 static constexpr uint8_t MADCTL_MX = 0x40;     // Bit 6 Right to left
 static constexpr uint8_t MADCTL_MV = 0x20;     // Bit 5 Swap axes
